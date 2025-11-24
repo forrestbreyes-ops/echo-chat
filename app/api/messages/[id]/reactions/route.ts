@@ -3,9 +3,9 @@ import { verifyToken } from '@/lib/auth';
 import pool from '@/lib/db';
 
 // GET - Get reactions for a message
-export async function GET(request: NextRequest, { params }: { params: { messageId: string } }) {
+export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
     try {
-        const messageId = params.messageId;
+        const messageId = params.id;
 
         // Get all reactions for this message
         const result = await pool.query(
@@ -41,7 +41,7 @@ export async function GET(request: NextRequest, { params }: { params: { messageI
 }
 
 // POST - Add a reaction
-export async function POST(request: NextRequest, { params }: { params: { messageId: string } }) {
+export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
     try {
         const token = request.cookies.get('auth-token')?.value;
         if (!token) {
@@ -54,7 +54,7 @@ export async function POST(request: NextRequest, { params }: { params: { message
         }
 
         const { emoji } = await request.json();
-        const messageId = params.messageId;
+        const messageId = params.id;
 
         if (!emoji) {
             return NextResponse.json({ error: 'Emoji required' }, { status: 400 });
@@ -76,7 +76,7 @@ export async function POST(request: NextRequest, { params }: { params: { message
 }
 
 // DELETE - Remove a reaction
-export async function DELETE(request: NextRequest, { params }: { params: { messageId: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
     try {
         const token = request.cookies.get('auth-token')?.value;
         if (!token) {
@@ -90,7 +90,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { messa
 
         const { searchParams } = new URL(request.url);
         const emoji = searchParams.get('emoji');
-        const messageId = params.messageId;
+        const messageId = params.id;
 
         if (!emoji) {
             return NextResponse.json({ error: 'Emoji required' }, { status: 400 });
