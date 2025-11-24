@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { MessageSquare, Mail, Lock, User, AlertCircle } from 'lucide-react';
@@ -11,7 +11,7 @@ const teamMembers: { [key: string]: { name: string; email: string } } = {
     christian: { name: 'Christian Reyes', email: 'christian@echo.com' },
 };
 
-export default function SignupPage() {
+function SignupForm() {
     const router = useRouter();
     const searchParams = useSearchParams();
     const userId = searchParams.get('user');
@@ -229,5 +229,13 @@ export default function SignupPage() {
                 </div>
             </div>
         </div>
+    );
+}
+
+export default function SignupPage() {
+    return (
+        <Suspense fallback={<div className="min-h-screen gradient-bg flex items-center justify-center"><div className="text-gray-600">Loading...</div></div>}>
+            <SignupForm />
+        </Suspense>
     );
 }
